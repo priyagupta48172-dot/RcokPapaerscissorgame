@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RPS Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { 
+      background: linear-gradient(135deg, #0f172a, #1e293b); 
+      color: white; 
+      text-align: center; 
+      padding: 20px;
+      min-height: 100vh;
+    }
+    h1 { color: #22c55e; font-size: 28px; margin-bottom: 10px; }
+    .score { display: flex; justify-content: space-around; margin: 20px 0; }
+   .score-box { background: #1e293b; padding: 15px; border-radius: 12px; width: 100px; }
+   .score-box h2 { color: #e63946; font-size: 32px; }
+    .choices { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
+   .btn { 
+      width: 90px; height: 90px; font-size: 45px; 
+      background: #334155; border: 3px solid #22c55e; 
+      border-radius: 20px; cursor: pointer; transition: 0.2s;
+    }
+   .btn:active { transform: scale(0.9); background: #22c55e; }
+    #result { 
+      background: #1e293b; padding: 20px; border-radius: 15px; 
+      font-size: 18px; margin-top: 20px; min-height: 80px;
+    }
+    .win { color: #4ade80; } .lose { color: #f87171; } .draw { color: #facc15; }
+  </style>
+</head>
+<body>
+  <h1>✊✋✌️ ROCK PAPER SCISSOR</h1>
+  <p>Computer ko harao!</p>
+
+  <div class="score">
+    <div class="score-box">
+      <p>Tum</p>
+      <h2 id="userScore">0</h2>
+    </div>
+    <div class="score-box">
+      <p>Computer</p>
+      <h2 id="compScore">0</h2>
+    </div>
+  </div>
+
+  <div class="choices">
+    <button class="btn" onclick="play('rock')">✊</button>
+    <button class="btn" onclick="play('paper')">✋</button>
+    <button class="btn" onclick="play('scissor')">✌️</button>
+  </div>
+
+  <div id="result">
+    <p>Chalo shuru karein!</p>
+  </div>
+
+<script>
+let userScore = 0;
+let compScore = 0;
+
+function play(user) {
+  let arr = ["rock","paper","scissor"];
+  let emojis = {"rock":"✊", "paper":"✋", "scissor":"✌️"};
+  let comp = arr[Math.floor(Math.random()*3)];
+  
+  let result = "";
+  let cls = "draw";
+  
+  if(user == comp) {
+    result = "Draw hai!";
+  } 
+  else if((user=="rock"&&comp=="scissor") || (user=="paper"&&comp=="rock") || (user=="scissor"&&comp=="paper")) {
+    result = "Jeet gaye! 🎉";
+    cls = "win";
+    userScore++;
+  } 
+  else {
+    result = "Haar gaye! 😢";
+    cls = "lose";
+    compScore++;
+  }
+  
+  document.getElementById("userScore").innerHTML = userScore;
+  document.getElementById("compScore").innerHTML = compScore;
+  
+  document.getElementById("result").innerHTML = `
+    <p>Tumne chuna: ${emojis[user]}</p>
+    <p>Computer: ${emojis[comp]}</p>
+    <h3 class="${cls}">${result}</h3>
+  `;
+}
+</script>
+</body>
+</html>
